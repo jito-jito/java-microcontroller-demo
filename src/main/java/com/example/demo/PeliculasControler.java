@@ -24,11 +24,11 @@ public class PeliculasControler {
     }
 
     @GetMapping("/peliculas/{id}")
-    public Pelicula getPeliculaById(@PathVariable int id) {
+    public List<Pelicula> getPeliculaListById(@PathVariable int id) {
         return peliculas.stream()
                 .filter(pelicula -> pelicula.getId() == id)
                 .findFirst()
-                .orElse(null);
+                .map(List::of)
+                .orElseGet(ArrayList::new);
     }
-
 }
